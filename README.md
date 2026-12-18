@@ -1,5 +1,36 @@
 # Machine Web Micropayment Protocol
 
+> Current implementation status: local, simulated-credit MVP. It is not a real-money payment processor.
+
+## Copyright and author
+
+Copyright © 2026 AAJLI Abdallah. All rights reserved.
+Email: [ingenieur.aajli@gmail.com](mailto:ingenieur.aajli@gmail.com) · GitHub: [aajli-Abdallah](https://github.com/aajli-Abdallah) · Website: [aajli.com](https://aajli.com)
+
+This repository now contains a working first technical prototype for the concept below: a publisher can register a priced machine resource, an agent discovers its price through HTTP `402 Payment Required`, makes an authenticated simulated-credit payment, and obtains a receipt to access the resource. The ledger uses integer micro-USD units and balanced, append-only postings.
+
+Implemented safeguards include atomic SQLite transactions, idempotency keys, HMAC machine authentication, single-use nonce replay detection, receipt-gated access, and automated integrity tests. The project deliberately does not settle real funds, store card data, or claim regulatory compliance.
+
+## Run the MVP
+
+Python 3.11+ is the only requirement.
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m mwmp.server --database mwmp.db
+```
+
+Run validation with:
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m unittest discover -s tests -v
+```
+
+See [API reference](docs/API_REFERENCE.md) for endpoint/signing details and [development status](docs/DEVELOPMENT_STATUS.md) for completed and deferred work. The architecture, data model, security model, threat model, deployment guidance, testing scope, and roadmap are in [docs](docs/).
+
+---
+
 ## Overview
 
 The internet was primarily designed around **human visitors**.
